@@ -1,0 +1,39 @@
+{
+  "id": "random",
+  "name": "V0 Random",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "uniform-random",
+  "strategy_family": "baseline",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti",
+    "standard"
+  ],
+  "summary": "Uniform random legal move. The floor of the ladder.",
+  "description": "Picks uniformly at random among legal moves, seeded by (game seed, move number) so any game can be replayed exactly. It exists to answer one question: does a strategy actually beat chance?",
+  "strengths": [
+    "Truly unbiased baseline",
+    "Fully reproducible"
+  ],
+  "weaknesses": [
+    "No strategy at all"
+  ],
+  "tags": [
+    "baseline"
+  ]
+}

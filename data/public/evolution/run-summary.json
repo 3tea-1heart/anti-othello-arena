@@ -1,0 +1,909 @@
+{
+  "run": "evolution",
+  "generations_completed": 24,
+  "best": {
+    "generation": 17,
+    "fitness": 1.059107,
+    "genome": {
+      "name": "Evolution-G0016",
+      "generation": 17,
+      "weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142986,
+        "opp_mobility": -0.679001,
+        "potential_own": -0.271765,
+        "potential_opp": 0.201522,
+        "corners_own": -1.48578,
+        "corners_opp": 1.100444,
+        "edges_own": -0.672769,
+        "edges_opp": 0.597632,
+        "frontier_own": 0.335194,
+        "frontier_opp": 0.625768,
+        "stability_own": -1.358272,
+        "stability_opp": 1.010062,
+        "parity": 0.012541
+      },
+      "search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.6544
+      },
+      "fitness": 1.05911,
+      "parents": [
+        "12b32581a7eb"
+      ],
+      "hash": "bd0a8a61204a",
+      "notes": ""
+    }
+  },
+  "candidate_dir": "E:\\Users\\VICTUS\\Documents\\ChatGPT\\AntiReversi\\data\\runs\\evolution\\candidates\\G0024",
+  "elapsed_s": 1020.1,
+  "history": [
+    {
+      "generation": 0,
+      "best_fitness": 0.978403,
+      "mean_fitness": 0.479727,
+      "best_hash": "8839b31c83bf",
+      "best_weights": {
+        "disc_diff": -1.2569,
+        "mobility": 0.00415,
+        "opp_mobility": 0.01951,
+        "potential_own": 0.4752,
+        "potential_opp": -0.52452,
+        "corners_own": -0.91316,
+        "corners_opp": 0.3334,
+        "edges_own": 0.12443,
+        "edges_opp": 0.62342,
+        "frontier_own": 0.10519,
+        "frontier_opp": 0.50719,
+        "stability_own": 0.88478,
+        "stability_opp": 0.82839,
+        "parity": 0.09517
+      },
+      "best_search": {
+        "depth": 2,
+        "endgame_empties": 5,
+        "time_fraction": 0.734
+      },
+      "games": 288,
+      "violations": 0,
+      "elapsed": 203.8,
+      "validation": {
+        "score_rate": 0.6667,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 2
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.954286,
+      "mean_fitness": 0.557854,
+      "best_hash": "8839b31c83bf",
+      "best_weights": {
+        "disc_diff": -1.2569,
+        "mobility": 0.00415,
+        "opp_mobility": 0.01951,
+        "potential_own": 0.4752,
+        "potential_opp": -0.52452,
+        "corners_own": -0.91316,
+        "corners_opp": 0.3334,
+        "edges_own": 0.12443,
+        "edges_opp": 0.62342,
+        "frontier_own": 0.10519,
+        "frontier_opp": 0.50719,
+        "stability_own": 0.88478,
+        "stability_opp": 0.82839,
+        "parity": 0.09517
+      },
+      "best_search": {
+        "depth": 2,
+        "endgame_empties": 5,
+        "time_fraction": 0.734
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 277.3
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.953661,
+      "mean_fitness": 0.682878,
+      "best_hash": "8839b31c83bf",
+      "best_weights": {
+        "disc_diff": -1.2569,
+        "mobility": 0.00415,
+        "opp_mobility": 0.01951,
+        "potential_own": 0.4752,
+        "potential_opp": -0.52452,
+        "corners_own": -0.91316,
+        "corners_opp": 0.3334,
+        "edges_own": 0.12443,
+        "edges_opp": 0.62342,
+        "frontier_own": 0.10519,
+        "frontier_opp": 0.50719,
+        "stability_own": 0.88478,
+        "stability_opp": 0.82839,
+        "parity": 0.09517
+      },
+      "best_search": {
+        "depth": 2,
+        "endgame_empties": 5,
+        "time_fraction": 0.734
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 206.6
+    },
+    {
+      "generation": 3,
+      "best_fitness": 0.954821,
+      "mean_fitness": 0.672734,
+      "best_hash": "8839b31c83bf",
+      "best_weights": {
+        "disc_diff": -1.2569,
+        "mobility": 0.00415,
+        "opp_mobility": 0.01951,
+        "potential_own": 0.4752,
+        "potential_opp": -0.52452,
+        "corners_own": -0.91316,
+        "corners_opp": 0.3334,
+        "edges_own": 0.12443,
+        "edges_opp": 0.62342,
+        "frontier_own": 0.10519,
+        "frontier_opp": 0.50719,
+        "stability_own": 0.88478,
+        "stability_opp": 0.82839,
+        "parity": 0.09517
+      },
+      "best_search": {
+        "depth": 2,
+        "endgame_empties": 5,
+        "time_fraction": 0.734
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 254.2,
+      "validation": {
+        "score_rate": 0.6667,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 2
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "best_fitness": 0.99747,
+      "mean_fitness": 0.78606,
+      "best_hash": "a67533e9365c",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 0.09292,
+        "edges_own": -0.398247,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 5,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 290.7
+    },
+    {
+      "generation": 5,
+      "best_fitness": 0.994167,
+      "mean_fitness": 0.756875,
+      "best_hash": "a67533e9365c",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 0.09292,
+        "edges_own": -0.398247,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 5,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 259.5
+    },
+    {
+      "generation": 6,
+      "best_fitness": 0.945476,
+      "mean_fitness": 0.765746,
+      "best_hash": "a67533e9365c",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 0.09292,
+        "edges_own": -0.398247,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 5,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 302.7,
+      "validation": {
+        "score_rate": 0.3333,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 3
+          },
+          "hybrid": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 1
+          }
+        }
+      }
+    },
+    {
+      "generation": 7,
+      "best_fitness": 0.983095,
+      "mean_fitness": 0.780166,
+      "best_hash": "31e864649ab1",
+      "best_weights": {
+        "disc_diff": -1.708422,
+        "mobility": -0.063726,
+        "opp_mobility": -0.786874,
+        "potential_own": 0.4752,
+        "potential_opp": 0.144396,
+        "corners_own": -0.887167,
+        "corners_opp": 0.587956,
+        "edges_own": -0.717952,
+        "edges_opp": 0.940597,
+        "frontier_own": 0.633713,
+        "frontier_opp": -0.130264,
+        "stability_own": 0.551715,
+        "stability_opp": 1.754966,
+        "parity": -0.515483
+      },
+      "best_search": {
+        "depth": 1,
+        "endgame_empties": 4,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 306.7
+    },
+    {
+      "generation": 8,
+      "best_fitness": 0.991131,
+      "mean_fitness": 0.740249,
+      "best_hash": "917c8add2292",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.124077,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 0.33085,
+        "edges_own": -0.398247,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.312072,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 8,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 244.2
+    },
+    {
+      "generation": 9,
+      "best_fitness": 0.99872,
+      "mean_fitness": 0.798421,
+      "best_hash": "917c8add2292",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.124077,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 0.33085,
+        "edges_own": -0.398247,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.312072,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 8,
+        "time_fraction": 0.645
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 210.7,
+      "validation": {
+        "score_rate": 0.6667,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 1
+          },
+          "hybrid": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 1
+          }
+        }
+      }
+    },
+    {
+      "generation": 10,
+      "best_fitness": 1.049107,
+      "mean_fitness": 0.815221,
+      "best_hash": "e95e3def7500",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": 0.209942,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 1.118264,
+        "edges_own": -0.517034,
+        "edges_opp": 0.968338,
+        "frontier_own": 0.016315,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.042895,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 6,
+        "time_fraction": 0.6357
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 234.3
+    },
+    {
+      "generation": 11,
+      "best_fitness": 0.998452,
+      "mean_fitness": 0.843343,
+      "best_hash": "096c6a0399f2",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142293,
+        "opp_mobility": -0.458533,
+        "potential_own": -0.377726,
+        "potential_opp": 0.368272,
+        "corners_own": -1.45472,
+        "corners_opp": 0.604289,
+        "edges_own": -2.0,
+        "edges_opp": 1.080127,
+        "frontier_own": 0.016315,
+        "frontier_opp": 2.0,
+        "stability_own": -0.440979,
+        "stability_opp": 0.627718,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 2,
+        "endgame_empties": 6,
+        "time_fraction": 0.6179
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 300.2
+    },
+    {
+      "generation": 12,
+      "best_fitness": 1.054018,
+      "mean_fitness": 0.895549,
+      "best_hash": "60088a9115e0",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": -0.236732,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 1.118264,
+        "edges_own": -0.517034,
+        "edges_opp": 0.968338,
+        "frontier_own": -0.243667,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.115955,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 5,
+        "time_fraction": 0.6357
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 267.0,
+      "validation": {
+        "score_rate": 0.8333,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 1
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "generation": 13,
+      "best_fitness": 1.045804,
+      "mean_fitness": 0.892813,
+      "best_hash": "90e0ad6fadb5",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.329267,
+        "opp_mobility": -0.458533,
+        "potential_own": -0.271765,
+        "potential_opp": -0.323046,
+        "corners_own": -1.45472,
+        "corners_opp": 0.604289,
+        "edges_own": -2.0,
+        "edges_opp": 0.943333,
+        "frontier_own": 0.719967,
+        "frontier_opp": 1.760558,
+        "stability_own": -0.440979,
+        "stability_opp": 0.627718,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 6,
+        "time_fraction": 0.4988
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 310.7
+    },
+    {
+      "generation": 14,
+      "best_fitness": 1.049554,
+      "mean_fitness": 0.907684,
+      "best_hash": "60088a9115e0",
+      "best_weights": {
+        "disc_diff": -0.855981,
+        "mobility": -0.344942,
+        "opp_mobility": -0.621636,
+        "potential_own": -0.236732,
+        "potential_opp": 0.368272,
+        "corners_own": -1.437165,
+        "corners_opp": 1.118264,
+        "edges_own": -0.517034,
+        "edges_opp": 0.968338,
+        "frontier_own": -0.243667,
+        "frontier_opp": 0.381897,
+        "stability_own": -0.440979,
+        "stability_opp": 1.115955,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 5,
+        "time_fraction": 0.6357
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 349.3
+    },
+    {
+      "generation": 15,
+      "best_fitness": 1.020655,
+      "mean_fitness": 0.935984,
+      "best_hash": "0e0dfd4a538d",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.329267,
+        "opp_mobility": -0.458533,
+        "potential_own": -0.271765,
+        "potential_opp": -0.323046,
+        "corners_own": -1.45472,
+        "corners_opp": 0.604289,
+        "edges_own": -2.0,
+        "edges_opp": 0.943333,
+        "frontier_own": 0.719967,
+        "frontier_opp": 1.630902,
+        "stability_own": -0.443489,
+        "stability_opp": 0.543907,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 4,
+        "endgame_empties": 6,
+        "time_fraction": 0.4988
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 277.5,
+      "validation": {
+        "score_rate": 1.0,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "generation": 16,
+      "best_fitness": 1.056161,
+      "mean_fitness": 0.931892,
+      "best_hash": "bd0a8a61204a",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142986,
+        "opp_mobility": -0.679001,
+        "potential_own": -0.271765,
+        "potential_opp": 0.201522,
+        "corners_own": -1.48578,
+        "corners_opp": 1.100444,
+        "edges_own": -0.672769,
+        "edges_opp": 0.597632,
+        "frontier_own": 0.335194,
+        "frontier_opp": 0.625768,
+        "stability_own": -1.358272,
+        "stability_opp": 1.010062,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.6544
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 309.9
+    },
+    {
+      "generation": 17,
+      "best_fitness": 1.059107,
+      "mean_fitness": 0.88612,
+      "best_hash": "bd0a8a61204a",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142986,
+        "opp_mobility": -0.679001,
+        "potential_own": -0.271765,
+        "potential_opp": 0.201522,
+        "corners_own": -1.48578,
+        "corners_opp": 1.100444,
+        "edges_own": -0.672769,
+        "edges_opp": 0.597632,
+        "frontier_own": 0.335194,
+        "frontier_opp": 0.625768,
+        "stability_own": -1.358272,
+        "stability_opp": 1.010062,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.6544
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 260.9
+    },
+    {
+      "generation": 18,
+      "best_fitness": 1.055357,
+      "mean_fitness": 0.923248,
+      "best_hash": "bd0a8a61204a",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142986,
+        "opp_mobility": -0.679001,
+        "potential_own": -0.271765,
+        "potential_opp": 0.201522,
+        "corners_own": -1.48578,
+        "corners_opp": 1.100444,
+        "edges_own": -0.672769,
+        "edges_opp": 0.597632,
+        "frontier_own": 0.335194,
+        "frontier_opp": 0.625768,
+        "stability_own": -1.358272,
+        "stability_opp": 1.010062,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.6544
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 240.8,
+      "validation": {
+        "score_rate": 1.0,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "generation": 19,
+      "best_fitness": 1.056161,
+      "mean_fitness": 0.889431,
+      "best_hash": "bd0a8a61204a",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.142986,
+        "opp_mobility": -0.679001,
+        "potential_own": -0.271765,
+        "potential_opp": 0.201522,
+        "corners_own": -1.48578,
+        "corners_opp": 1.100444,
+        "edges_own": -0.672769,
+        "edges_opp": 0.597632,
+        "frontier_own": 0.335194,
+        "frontier_opp": 0.625768,
+        "stability_own": -1.358272,
+        "stability_opp": 1.010062,
+        "parity": 0.012541
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.6544
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 311.7
+    },
+    {
+      "generation": 20,
+      "best_fitness": 1.017083,
+      "mean_fitness": 0.881304,
+      "best_hash": "70e4c0e27843",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": -0.015324,
+        "opp_mobility": -0.69229,
+        "potential_own": -0.173643,
+        "potential_opp": 0.365832,
+        "corners_own": -1.780661,
+        "corners_opp": 2.635278,
+        "edges_own": -1.362687,
+        "edges_opp": 0.401936,
+        "frontier_own": 0.719967,
+        "frontier_opp": 0.310263,
+        "stability_own": -0.447098,
+        "stability_opp": 2.573642,
+        "parity": 0.319594
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.7276
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 287.3
+    },
+    {
+      "generation": 21,
+      "best_fitness": 0.990685,
+      "mean_fitness": 0.879593,
+      "best_hash": "70e4c0e27843",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": -0.015324,
+        "opp_mobility": -0.69229,
+        "potential_own": -0.173643,
+        "potential_opp": 0.365832,
+        "corners_own": -1.780661,
+        "corners_opp": 2.635278,
+        "edges_own": -1.362687,
+        "edges_opp": 0.401936,
+        "frontier_own": 0.719967,
+        "frontier_opp": 0.310263,
+        "stability_own": -0.447098,
+        "stability_opp": 2.573642,
+        "parity": 0.319594
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 5,
+        "time_fraction": 0.7276
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 258.9,
+      "validation": {
+        "score_rate": 0.8333,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          },
+          "hybrid": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 1
+          }
+        }
+      }
+    },
+    {
+      "generation": 22,
+      "best_fitness": 1.050804,
+      "mean_fitness": 0.857628,
+      "best_hash": "49e1ad399067",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": -0.015324,
+        "opp_mobility": -0.439543,
+        "potential_own": -0.173643,
+        "potential_opp": 0.365832,
+        "corners_own": -1.878508,
+        "corners_opp": 2.635278,
+        "edges_own": -2.0,
+        "edges_opp": 0.401936,
+        "frontier_own": 0.719967,
+        "frontier_opp": 0.310263,
+        "stability_own": -0.447098,
+        "stability_opp": 3.0,
+        "parity": 0.316976
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 3,
+        "time_fraction": 0.7276
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 250.8
+    },
+    {
+      "generation": 23,
+      "best_fitness": 1.02753,
+      "mean_fitness": 0.941659,
+      "best_hash": "0c178ec81f9c",
+      "best_weights": {
+        "disc_diff": -2.378999,
+        "mobility": 0.267281,
+        "opp_mobility": -0.558556,
+        "potential_own": -0.173643,
+        "potential_opp": 0.365832,
+        "corners_own": -1.223395,
+        "corners_opp": 3.0,
+        "edges_own": -2.0,
+        "edges_opp": 0.401936,
+        "frontier_own": 0.719967,
+        "frontier_opp": 0.310263,
+        "stability_own": -0.447098,
+        "stability_opp": 3.0,
+        "parity": 0.241814
+      },
+      "best_search": {
+        "depth": 3,
+        "endgame_empties": 3,
+        "time_fraction": 0.7276
+      },
+      "games": 336,
+      "violations": 0,
+      "elapsed": 278.5,
+      "validation": {
+        "score_rate": 1.0,
+        "games": 6,
+        "per_opponent": {
+          "minimax": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          },
+          "hybrid": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 0
+          }
+        }
+      }
+    }
+  ],
+  "hall_of_fame_size": 8,
+  "rules": "anti-8"
+}

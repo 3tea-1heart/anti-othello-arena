@@ -1,0 +1,40 @@
+{
+  "id": "corner-poison",
+  "name": "V3 Corner Poison",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "corner-trap",
+  "strategy_family": "heuristic",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "Feeds the opponent permanent discs, because permanent discs are permanent points against them.",
+  "description": "A corner can never be flipped, so owning one is owning a disc forever — the worst possible asset in Anti-Othello. This bot searches one move ahead and scores how many corners the opponent can be tempted or forced into, while penalising its own stable discs.",
+  "strengths": [
+    "Exploits the deepest structural asymmetry of the game",
+    "Cheap"
+  ],
+  "weaknesses": [
+    "Corner fixation can be gamed by an opponent that refuses corners",
+    "No deep tactics"
+  ],
+  "tags": [
+    "heuristic",
+    "stability"
+  ]
+}

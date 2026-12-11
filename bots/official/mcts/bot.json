@@ -1,0 +1,36 @@
+{
+  "id": "mcts",
+  "name": "V7 MCTS",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "uct-rollout",
+  "strategy_family": "search",
+  "sizes": [
+    8
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "UCT with rewards attached to the player who moved, not the player to move.",
+  "description": "Monte Carlo tree search with UCB1 selection. The subtle part in a misere game is backpropagation: the reward belongs to the side that made the move into a node. Rollouts use a light anti-Othello prior that avoids corners 85% of the time. Simulation count is time-bounded.",
+  "strengths": [
+    "No evaluation function needed",
+    "Naturally handles the misere objective"
+  ],
+  "weaknesses": [
+    "Weak with few simulations",
+    "High variance"
+  ],
+  "tags": [
+    "search",
+    "mcts"
+  ]
+}

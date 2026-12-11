@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only by default. No job here ever runs pull-request code.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: engine + arena + evolution
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Test
+        run: python -m pytest -q
+
+      - name: Self-test (engine, referee, rating, export path)
+        run: python -m arena.cli selftest
+
+      - name: Rebuild the database from the committed archive
+        run: |
+          python -m arena.cli --db /tmp/rebuilt.db db-import --path data/public/games.jsonl
+          python -m arena.cli --db /tmp/rebuilt.db db-check
+
+      - name: C++ SDK builds with -std=c++11
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq g++ >/dev/null
+          cd sdk/cpp && g++ -O2 -std=c++11 -o /tmp/cpp-bot main.cpp
+          echo '{"type":"hello","protocol":1}' | /tmp/cpp-bot | head -1
+
+  frontend:
+    name: site + browser engine parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Type check
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: Cross-language parity tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Build (GitHub Pages base path)
+        working-directory: frontend
+        env:
+          VITE_BASE: /anti-othello-arena/
+        run: npm run build

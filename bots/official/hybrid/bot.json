@@ -1,0 +1,37 @@
+{
+  "id": "hybrid",
+  "name": "V9 Hybrid",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "phase-search-plus-solver",
+  "strategy_family": "search",
+  "sizes": [
+    8
+  ],
+  "modes": [
+    "anti",
+    "standard"
+  ],
+  "summary": "Phase-dependent search with aspiration windows and an exact endgame.",
+  "description": "Blends three weight vectors across the phases, uses aspiration windows to buy an extra ply, switches to exact solving below eleven empty squares, and orders moves with a transposition table, a history heuristic and the previous PV move. Not a renamed depth knob: the evaluation, the windowing and the endgame regime are all different from V6.",
+  "strengths": [
+    "Strong in every phase",
+    "Best hand-written bot in the ladder"
+  ],
+  "weaknesses": [
+    "Most expensive per move",
+    "Pure Python limits depth"
+  ],
+  "tags": [
+    "search",
+    "hybrid"
+  ]
+}

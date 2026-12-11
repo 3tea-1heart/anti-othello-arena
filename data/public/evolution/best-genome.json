@@ -1,0 +1,31 @@
+{
+  "name": "Evolution-G0016",
+  "generation": 17,
+  "weights": {
+    "disc_diff": -2.378999,
+    "mobility": 0.142986,
+    "opp_mobility": -0.679001,
+    "potential_own": -0.271765,
+    "potential_opp": 0.201522,
+    "corners_own": -1.48578,
+    "corners_opp": 1.100444,
+    "edges_own": -0.672769,
+    "edges_opp": 0.597632,
+    "frontier_own": 0.335194,
+    "frontier_opp": 0.625768,
+    "stability_own": -1.358272,
+    "stability_opp": 1.010062,
+    "parity": 0.012541
+  },
+  "search": {
+    "depth": 3,
+    "endgame_empties": 5,
+    "time_fraction": 0.6544
+  },
+  "fitness": 1.05911,
+  "parents": [
+    "12b32581a7eb"
+  ],
+  "hash": "bd0a8a61204a",
+  "notes": ""
+}

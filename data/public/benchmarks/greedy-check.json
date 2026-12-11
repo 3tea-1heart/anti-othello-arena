@@ -1,0 +1,41 @@
+{
+  "games_per_pair": 12,
+  "seed": 909,
+  "rows": [
+    {
+      "opponent": "random",
+      "wins": 5,
+      "draws": 0,
+      "losses": 7,
+      "score_rate": 0.4167
+    },
+    {
+      "opponent": "greedy-winner",
+      "wins": 7,
+      "draws": 0,
+      "losses": 5,
+      "score_rate": 0.5833
+    },
+    {
+      "opponent": "corner-poison",
+      "wins": 7,
+      "draws": 0,
+      "losses": 5,
+      "score_rate": 0.5833
+    },
+    {
+      "opponent": "mobility-controller",
+      "wins": 5,
+      "draws": 0,
+      "losses": 7,
+      "score_rate": 0.4167
+    },
+    {
+      "opponent": "positional",
+      "wins": 1,
+      "draws": 0,
+      "losses": 11,
+      "score_rate": 0.0833
+    }
+  ]
+}

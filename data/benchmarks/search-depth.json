@@ -1,0 +1,119 @@
+{
+  "opponents": [
+    "random",
+    "greedy-loser",
+    "positional"
+  ],
+  "games_per_opponent": 6,
+  "seed": 31337,
+  "results": [
+    {
+      "depth": 1,
+      "games": 18,
+      "wins": 13,
+      "draws": 0,
+      "losses": 5,
+      "score_rate": 0.7222,
+      "avg_nodes_per_move": 7.6,
+      "per_opponent": {
+        "random": {
+          "wins": 6,
+          "draws": 0,
+          "losses": 0
+        },
+        "greedy-loser": {
+          "wins": 5,
+          "draws": 0,
+          "losses": 1
+        },
+        "positional": {
+          "wins": 2,
+          "draws": 0,
+          "losses": 4
+        }
+      },
+      "elapsed_s": 0.6
+    },
+    {
+      "depth": 2,
+      "games": 18,
+      "wins": 12,
+      "draws": 1,
+      "losses": 5,
+      "score_rate": 0.6944,
+      "avg_nodes_per_move": 136.8,
+      "per_opponent": {
+        "random": {
+          "wins": 6,
+          "draws": 0,
+          "losses": 0
+        },
+        "greedy-loser": {
+          "wins": 5,
+          "draws": 1,
+          "losses": 0
+        },
+        "positional": {
+          "wins": 1,
+          "draws": 0,
+          "losses": 5
+        }
+      },
+      "elapsed_s": 3.7
+    },
+    {
+      "depth": 3,
+      "games": 18,
+      "wins": 16,
+      "draws": 0,
+      "losses": 2,
+      "score_rate": 0.8889,
+      "avg_nodes_per_move": 397.1,
+      "per_opponent": {
+        "random": {
+          "wins": 5,
+          "draws": 0,
+          "losses": 1
+        },
+        "greedy-loser": {
+          "wins": 6,
+          "draws": 0,
+          "losses": 0
+        },
+        "positional": {
+          "wins": 5,
+          "draws": 0,
+          "losses": 1
+        }
+      },
+      "elapsed_s": 10.1
+    },
+    {
+      "depth": 4,
+      "games": 18,
+      "wins": 17,
+      "draws": 0,
+      "losses": 1,
+      "score_rate": 0.9444,
+      "avg_nodes_per_move": 6459.2,
+      "per_opponent": {
+        "random": {
+          "wins": 6,
+          "draws": 0,
+          "losses": 0
+        },
+        "greedy-loser": {
+          "wins": 6,
+          "draws": 0,
+          "losses": 0
+        },
+        "positional": {
+          "wins": 5,
+          "draws": 0,
+          "losses": 1
+        }
+      },
+      "elapsed_s": 159.6
+    }
+  ]
+}

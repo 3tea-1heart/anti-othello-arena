@@ -1,0 +1,39 @@
+{
+  "id": "mobility-controller",
+  "name": "V4 Mobility Controller",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "obligation-control",
+  "strategy_family": "heuristic",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "Controls who is forced to move. Obligation, not ownership, is the engine of the game.",
+  "description": "If the opponent runs out of moves they pass, and the obligation returns to you: you must place a disc, and every disc is a point against you. This bot maximises the opponent's move supply, minimises its own, and pays a large penalty whenever the opponent has zero moves.",
+  "strengths": [
+    "Attacks the actual mechanism of the game",
+    "Handles forced sequences implicitly"
+  ],
+  "weaknesses": [
+    "Mobility alone can walk into a stable-disc trap"
+  ],
+  "tags": [
+    "heuristic",
+    "mobility"
+  ]
+}

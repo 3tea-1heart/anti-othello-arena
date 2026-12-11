@@ -1,0 +1,40 @@
+{
+  "id": "positional",
+  "name": "V5 Positional",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "multi-feature-eval",
+  "strategy_family": "heuristic",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "Fourteen features, three phases, two plies.",
+  "description": "A hand-tuned evaluation over disc difference, mobility, potential mobility, corners, edges, frontier discs, approximate stability and parity, with different weights in the opening, midgame and endgame. It looks one move ahead and takes the opponent's best reply into account. The structure is identical to the evolution lab's genome, so it is the fair baseline for 'did training help?'.",
+  "strengths": [
+    "Balanced across phases",
+    "Same feature space as the evolved bot"
+  ],
+  "weaknesses": [
+    "Hand-tuned weights are not optimal",
+    "Only two plies"
+  ],
+  "tags": [
+    "evaluation",
+    "baseline-for-evolution"
+  ]
+}

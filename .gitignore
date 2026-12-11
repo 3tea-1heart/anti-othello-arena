@@ -1,0 +1,50 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# --- Runtime data ---
+data/uploads/
+data/arena.db
+data/arena.db-*
+data/tmp/
+data/runs/
+*.log
+logs/
+
+# --- Build artefacts for bots and SDKs ---
+bots/**/build/
+bots/**/*.o
+sdk/**/build/
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+secrets.json

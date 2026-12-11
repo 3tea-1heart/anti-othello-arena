@@ -1,0 +1,37 @@
+{
+  "id": "minimax",
+  "name": "V6 Minimax",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "alpha-beta-iterative-deepening",
+  "strategy_family": "search",
+  "sizes": [
+    8
+  ],
+  "modes": [
+    "anti",
+    "standard"
+  ],
+  "summary": "Negamax, alpha-beta, iterative deepening, transposition table.",
+  "description": "A real search bot: negamax with fail-soft alpha-beta, iterative deepening so a clock expiry still leaves a usable move, a transposition table keyed on the exact bitboards, move ordering by a static estimate, and pass handling inside the search. Terminal utility is the anti-Othello result, not the disc difference.",
+  "strengths": [
+    "Tactically sharp",
+    "Adapts to the standard objective when asked"
+  ],
+  "weaknesses": [
+    "Fixed evaluation, no endgame solver",
+    "Depth limited by pure-Python speed"
+  ],
+  "tags": [
+    "search",
+    "alpha-beta"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "evolution",
+  "name": "VX Evolution",
+  "author": "official",
+  "version": "1.1.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "evolved-weights",
+  "strategy_family": "evolution",
+  "sizes": [
+    8
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "Trainable bot: its weights and search budget come from genome.json (current champion: generation 17).",
+  "description": "An interpretable parameter vector (fourteen feature weights plus three search parameters) evolved by the Evolution Lab. `arena train` writes genome.json here and `arena promote` only accepts a candidate that beats the incumbent on independent openings and opponents. Falls back to a seed genome when untrained.",
+  "strengths": [
+    "Improves with training",
+    "Every parameter is human-readable"
+  ],
+  "weaknesses": [
+    "Only as good as its last training run",
+    "Small search budget"
+  ],
+  "tags": [
+    "evolution",
+    "trainable"
+  ]
+}

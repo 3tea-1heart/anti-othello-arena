@@ -1,0 +1,40 @@
+{
+  "id": "greedy-winner",
+  "name": "V2 Greedy Winner",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "one-ply-max-own-discs",
+  "strategy_family": "greedy",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti",
+    "standard"
+  ],
+  "summary": "Classic Othello greed, dropped into a misere game.",
+  "description": "Maximises its own disc count one ply ahead. Under the anti objective this is the wrong objective on purpose: it measures how much a competent classic-Othello heuristic still wins when the win condition is inverted.",
+  "strengths": [
+    "Correct objective in standard Othello",
+    "Fast"
+  ],
+  "weaknesses": [
+    "Optimises the wrong thing in Anti-Othello"
+  ],
+  "tags": [
+    "greedy",
+    "control"
+  ]
+}

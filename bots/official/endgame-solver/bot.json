@@ -1,0 +1,38 @@
+{
+  "id": "endgame-solver",
+  "name": "V8 Endgame Solver",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "exact-endgame",
+  "strategy_family": "solver",
+  "sizes": [
+    4,
+    6,
+    8
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "Exact play inside the solved horizon; deliberate delay outside it.",
+  "description": "Below thirteen empty squares it drops the heuristic and solves to the terminal position with alpha-beta: the value returned is the true anti-Othello outcome. Before that it plays a delay policy that keeps the opponent mobile and itself capturable, postponing the moment the game is decided.",
+  "strengths": [
+    "Perfect endgame play",
+    "Ground truth for 4x4 and 6x6"
+  ],
+  "weaknesses": [
+    "Weak opening play",
+    "Time-outs fall back to the delay policy"
+  ],
+  "tags": [
+    "solver",
+    "endgame"
+  ]
+}

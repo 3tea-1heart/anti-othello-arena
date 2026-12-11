@@ -1,0 +1,40 @@
+{
+  "id": "greedy-loser",
+  "name": "V1 Greedy Loser",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "bot.py",
+  "class": "BotImpl",
+  "protocol": 1,
+  "official": true,
+  "ranked": true,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "one-ply-min-own-discs",
+  "strategy_family": "greedy",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "One ply: take the move that leaves you with the fewest discs.",
+  "description": "The most direct misere heuristic. Ties are broken by handing the opponent more legal moves. It is the control that tells us whether 'just take fewer discs' is enough, or whether the game needs search.",
+  "strengths": [
+    "Extremely fast",
+    "Directly optimises the stated objective"
+  ],
+  "weaknesses": [
+    "Myopic: it cannot see a forced sequence",
+    "Ignores stability and parity"
+  ],
+  "tags": [
+    "greedy",
+    "control"
+  ]
+}

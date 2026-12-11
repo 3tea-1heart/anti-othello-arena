@@ -1,0 +1,29 @@
+# Optional backend, local development only.
+# Nothing here reaches the network or provisions a paid resource.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AOA_DB: /data/arena.db
+      AOA_UPLOADS: /data/uploads
+      AOA_SECRET: ${AOA_SECRET:-dev-only-change-me}
+      AOA_ADMINS: ${AOA_ADMINS:-admin}
+      # Community code is never executed unless you explicitly allow it.
+      AOA_ALLOW_UNTRUSTED: ${AOA_ALLOW_UNTRUSTED:-0}
+      AOA_ISOLATION: ${AOA_ISOLATION:-local}
+      AOA_WORKER: "1"
+      AOA_CORS: "http://localhost:5173,http://127.0.0.1:5173"
+    volumes:
+      - ./data:/data
+    # No docker socket. Never mount /var/run/docker.sock here.
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

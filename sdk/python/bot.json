@@ -1,0 +1,39 @@
+{
+  "id": "python-minimal",
+  "name": "Python Minimal",
+  "author": "official",
+  "version": "1.0.0",
+  "language": "python",
+  "entry": "minimal_bot.py",
+  "protocol": 1,
+  "official": false,
+  "ranked": false,
+  "training_allowed": true,
+  "source_license": "MIT",
+  "strategy": "one-ply-min-own-discs",
+  "strategy_family": "greedy",
+  "sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "modes": [
+    "anti"
+  ],
+  "summary": "The smallest legal bot: one ply, fewest own discs.",
+  "description": "Reference implementation for the Python SDK. It exists so new authors have something that runs, and so the protocol has a living example that is exercised by the test suite.",
+  "strengths": [
+    "Tiny and readable",
+    "Exercises the whole protocol"
+  ],
+  "weaknesses": [
+    "No lookahead",
+    "Not competitive"
+  ],
+  "tags": [
+    "sdk",
+    "example"
+  ]
+}

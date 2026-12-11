@@ -1,0 +1,127 @@
+[
+ {
+  "candidate": {
+   "name": "Evolution-G0016",
+   "generation": 17,
+   "weights": {
+    "disc_diff": -2.378999,
+    "mobility": 0.142986,
+    "opp_mobility": -0.679001,
+    "potential_own": -0.271765,
+    "potential_opp": 0.201522,
+    "corners_own": -1.48578,
+    "corners_opp": 1.100444,
+    "edges_own": -0.672769,
+    "edges_opp": 0.597632,
+    "frontier_own": 0.335194,
+    "frontier_opp": 0.625768,
+    "stability_own": -1.358272,
+    "stability_opp": 1.010062,
+    "parity": 0.012541
+   },
+   "search": {
+    "depth": 3,
+    "endgame_empties": 5,
+    "time_fraction": 0.6544
+   },
+   "fitness": 1.05911,
+   "parents": [
+    "12b32581a7eb"
+   ],
+   "hash": "bd0a8a61204a",
+   "notes": ""
+  },
+  "incumbent": {
+   "name": "Evolution-G0000",
+   "generation": 0,
+   "weights": {
+    "disc_diff": -0.75,
+    "mobility": 0.24,
+    "opp_mobility": 0.68,
+    "potential_own": -0.18,
+    "potential_opp": 0.34,
+    "corners_own": -1.5,
+    "corners_opp": 1.05,
+    "edges_own": -0.48,
+    "edges_opp": 0.3,
+    "frontier_own": 0.5,
+    "frontier_opp": -0.18,
+    "stability_own": -1.2,
+    "stability_opp": 0.74,
+    "parity": 0.2
+   },
+   "search": {
+    "depth": 3,
+    "endgame_empties": 8,
+    "time_fraction": 0.8
+   },
+   "fitness": null,
+   "parents": [],
+   "hash": "47e6376f9e2a",
+   "notes": ""
+  },
+  "candidate_validation": {
+   "score_rate": 1.0,
+   "games": 6,
+   "wins": 6,
+   "draws": 0,
+   "losses": 0,
+   "per_opponent": {
+    "minimax": {
+     "wins": 3,
+     "draws": 0,
+     "losses": 0
+    },
+    "hybrid": {
+     "wins": 3,
+     "draws": 0,
+     "losses": 0
+    }
+   },
+   "violations": 0,
+   "seed_base": 5000
+  },
+  "incumbent_validation": {
+   "score_rate": 0.5,
+   "games": 6,
+   "wins": 3,
+   "draws": 0,
+   "losses": 3,
+   "per_opponent": {
+    "minimax": {
+     "wins": 1,
+     "draws": 0,
+     "losses": 2
+    },
+    "hybrid": {
+     "wins": 2,
+     "draws": 0,
+     "losses": 1
+    }
+   },
+   "violations": 0,
+   "seed_base": 5000
+  },
+  "candidate_test": {
+   "score_rate": 1.0,
+   "games": 3,
+   "wins": 3,
+   "draws": 0,
+   "losses": 0,
+   "per_opponent": {
+    "endgame-solver": {
+     "wins": 3,
+     "draws": 0,
+     "losses": 0
+    }
+   },
+   "violations": 0,
+   "seed_base": 9000
+  },
+  "min_score": 0.55,
+  "margin": 0.0,
+  "promoted": true,
+  "at": "2026-12-11T07:17:36Z",
+  "reason": "beat the incumbent on held-out validation"
+ }
+]
