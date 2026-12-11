@@ -21,7 +21,7 @@ interface EngineFixture {
   terminal: boolean
 }
 
-const positions = fixtures.positions as EngineFixture[]
+const positions = fixtures.positions as unknown as EngineFixture[]
 
 describe('engine parity with the Python referee', () => {
   it('has fixtures to check', () => {
@@ -67,7 +67,7 @@ describe('engine transition parity', () => {
 })
 
 describe('web bots reproduce the Python bots', () => {
-  const moves = fixtures.bot_moves as Array<{ bot: string; key: string; you: number; move: number }>
+  const moves = fixtures.bot_moves as unknown as Array<{ bot: string; key: string; you: number; move: number }>
 
   for (const bid of ['greedy-loser', 'greedy-winner', 'corner-poison', 'mobility-controller', 'positional']) {
     it(`${bid} picks the same move in every fixture`, () => {
