@@ -61,7 +61,6 @@ export default function Home() {
                 <thead>
                   <tr>
                     <th className="nosort">{t('common.size')}</th>
-                    <th className="nosort">{t('common.size')}</th>
                     <th className="nosort">{t('common.black')}</th>
                     <th className="nosort">{t('common.white')}</th>
                     <th className="nosort num">{lang === 'zh' ? '终局' : 'Final'}</th>
