@@ -48,3 +48,6 @@ Thumbs.db
 !.env.example
 *.pem
 secrets.json
+
+# --- Local assistant workspace data ---
+.workbuddy/
