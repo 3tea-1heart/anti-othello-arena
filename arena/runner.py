@@ -6,6 +6,8 @@ legality checks, the final score and the violation log.
 
 from __future__ import annotations
 
+import sys
+
 import json
 import time
 import uuid
@@ -110,8 +112,10 @@ class SubprocessPlayer(Player):
             return [str(x) for x in run]
         lang = self.spec.language
         entry = self.spec.entry
+        if getattr(self.backend, "name", None) == "local":
+            entry = str((self.spec.path / entry).resolve())
         if lang == "python":
-            return ["python", entry]
+            return [sys.executable if getattr(self.backend, "name", None) == "local" else "python", entry]
         if lang in ("cpp", "rust", "go", "java", "binary"):
             return [entry]
         raise ValueError(f"cannot infer launch command for {lang}")

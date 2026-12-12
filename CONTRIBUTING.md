@@ -59,8 +59,9 @@ Requirements:
 What happens after you open the pull request:
 
 1. **Review.** A human reads the code. Nothing is executed automatically.
-2. **Local evaluation.** An operator runs `arena validate`, then a benchmark
-   against the reference bots.
+2. **Local evaluation.** After source review, an operator runs
+   `arena validate --bot <dir> --allow-untrusted`, then a local benchmark
+   against the reference bots. Local process limits are not a security boundary.
 3. **Scheduling.** If it is not broken or abusive, it enters a tournament and
    appears on the ladder with a provisional flag until it has 20 games.
 4. **Versioning.** Your bot's version is immutable once it has played. A new

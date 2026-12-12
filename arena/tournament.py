@@ -194,7 +194,9 @@ def _make_player(bot_id: str, spec: BotSpec, allow_untrusted: bool):
         return InProcessPlayer(cls(), spec.name, spec.version)
     if not spec.official and not allow_untrusted:
         raise PermissionError(f"community bot '{bot_id}' requires --allow-untrusted")
-    return SubprocessPlayer(spec)
+    from .sandbox import get_backend
+
+    return SubprocessPlayer(spec, backend=get_backend("local"))
 
 
 def _run_job(payload: dict[str, Any]) -> dict[str, Any]:

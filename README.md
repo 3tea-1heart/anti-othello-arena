@@ -130,17 +130,18 @@ A bot is a directory with `bot.json` plus an entry file. The protocol is JSON
 Lines over stdin/stdout; one long-running process per game.
 
 ```python
-# my-bot/bot.py
-from arena.botapi import BotBase, BotState
+# my-bot/bot.py — copy sdk/python/anti_othello_bot.py into my-bot first.
+from anti_othello_bot import State, run
 
-class BotImpl(BotBase):
-    def choose(self, state: BotState) -> int:
-        # state.legal holds flat board indices and is never empty.
-        return state.legal[0]
+def choose(state: State) -> tuple[int, int]:
+    return state.legal[0]  # a (row, column) pair
+
+if __name__ == "__main__":
+    run(choose, name="My Bot")
 ```
 
 ```bash
-arena validate --bot ./my-bot          # metadata + live protocol handshake
+arena validate --bot ./my-bot --allow-untrusted  # metadata + live handshake on reviewed code
 arena register --bot ./my-bot          # copies into bots/community/
 ```
 
@@ -280,7 +281,7 @@ python -m arena.cli promote  --bot data/runs/evolution/candidates/G0012/genome.j
 机器人是一个目录：`bot.json` 加入口文件，通过 JSON Lines 标准输入输出通信。
 
 ```bash
-arena validate --bot ./my-bot     # 检查元数据并做一次真实协议握手
+arena validate --bot ./my-bot --allow-untrusted  # 仅对已审阅代码执行真实协议握手
 arena register --bot ./my-bot     # 复制到 bots/community/
 ```
 

@@ -26,6 +26,7 @@ function by negating one weight; the sign flips are not uniform.
 my-bot/
   bot.json
   bot.py
+  anti_othello_bot.py  # copy sdk/python/anti_othello_bot.py here
 ```
 
 `bot.json`:
@@ -38,7 +39,6 @@ my-bot/
   "version": "1.0.0",
   "language": "python",
   "entry": "bot.py",
-  "class": "BotImpl",
   "protocol": 1,
   "official": false,
   "ranked": true,
@@ -58,50 +58,53 @@ my-bot/
 `bot.py`:
 
 ```python
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root
-
-from arena.botapi import BotBase, BotState
+from anti_othello_bot import State, flips, run
 
 
-class BotImpl(BotBase):
-    def choose(self, state: BotState) -> int:
-        best, best_key = state.legal[0], None
-        for mv in state.legal:
-            nxt, flipped = state.position.play(mv)
-            own = nxt.cells.count(state.you)
-            key = (own, -len(nxt.legal_moves()))
-            if best_key is None or key < best_key:
-                best, best_key = mv, key
-        return best
+def choose(state: State) -> tuple[int, int]:
+    player = "B" if state.you == 1 else "W"
+    return min(state.legal,
+               key=lambda rc: (len(flips(state.rows, *rc, player)), rc))
+
+
+if __name__ == "__main__":
+    run(choose, name="My Bot")
 ```
 
-Check it:
+From the checkout root, after installing the project (or replace `arena` with
+`python -m arena.cli`), run:
 
 ```bash
 arena validate --bot ./my-bot
-arena play --black random --white my-bot --allow-untrusted
+arena validate --bot ./my-bot --allow-untrusted
+arena register --bot ./my-bot
+arena --db ./local-bot-test.db play --black random --white my-bot --allow-untrusted
+arena --db ./local-bot-test.db play --black my-bot --white random --allow-untrusted
 ```
 
-`validate` checks the metadata, imports the file and runs a live protocol
-handshake. If it passes, the bot is structurally correct.
+The first command checks files without running the bot. The second runs the
+live JSON Lines handshake and an opening move. Use `--allow-untrusted` only
+with your own bot or code you've reviewed. The local runner is not a security
+boundary for unknown programs. A successful local run does not publish a bot.
 
 ## 2. Test it properly
 
-One game tells you nothing. Use a small tournament with colour swapping:
+Use both colours and repeat with different openings. Here the standard
+opening plus three random openings give eight games per opponent:
 
 ```bash
-arena register --bot ./my-bot
-arena benchmark --bot my-bot --against random,greedy-loser,positional --openings 3 --time 120
+arena --db ./local-bot-test.db benchmark --bot my-bot --against random,greedy-loser,positional --openings 3 --time 120 --allow-untrusted
 ```
 
-`benchmark` plays a gauntlet and prints the per-opponent record. Compare against
-the reference numbers in the README: if you cannot beat `random` at ≥ 0.75, your
-evaluation is upside down somewhere.
+The command reports the scheduled games only, including any already present
+from the same schedule. Change `--seed` for a separate run. A greedy starter
+is for checking the protocol, not a strength baseline.
 
 ## 3. Add a real evaluation
+
+The following snippets use the engine's in-process board types to explain
+search. They are not drop-in JSON Lines entrants; keep the SDK loop when
+porting the evaluation.
 
 `engine/features.py` gives you fourteen features, all from one player's point of
 view, higher-is-better:
@@ -223,7 +226,7 @@ Add to `bot.json`:
 Then:
 
 ```bash
-arena validate --bot ./sdk/cpp
+arena validate --bot ./sdk/cpp --allow-untrusted
 ```
 
 Compile time is measured separately from match time — build first, then run.
@@ -242,7 +245,7 @@ Compile time is measured separately from match time — build first, then run.
 ## 7. Submitting
 
 1. Run `python -m pytest` in the repository — your change must not break it.
-2. `arena validate --bot ./my-bot` must pass.
+2. Metadata validation must pass. On reviewed code, also check the live handshake with `--allow-untrusted`.
 3. Fork the repository, add `bots/community/<your-handle>/<bot-id>/v1/`, open a
    pull request.
 4. A human reviews the code. Nothing runs automatically: CI never executes

@@ -15,10 +15,10 @@ Examples
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import os
 import shutil
-import subprocess
 import sys
 import time
 from dataclasses import replace
@@ -196,18 +196,25 @@ def _print_leaderboard(db: Database, rules_id: str) -> None:
 
 def cmd_benchmark(args: argparse.Namespace) -> int:
     """Play a bot against a fixed reference set and report the score."""
-    from .runner import MatchConfig, play_game
     from .tournament import TournamentSpec, build_jobs, run_jobs
 
     reg = get_registry(reload=True)
     if args.bot not in reg:
         raise SystemExit(f"unknown bot '{args.bot}'")
     opponents = args.against.split(",") if args.against else ["random", "greedy-loser", "positional", "hybrid"]
-    bots = [args.bot] + [o for o in opponents if o != args.bot]
+    bots = [args.bot] + list(dict.fromkeys(o.strip() for o in opponents
+                                            if o.strip() and o.strip() != args.bot))
+    if len(bots) == 1:
+        raise SystemExit("choose at least one different opponent")
+    for bot in bots:
+        if bot not in reg:
+            raise SystemExit(f"unknown bot '{bot}'")
+        if not reg.get(bot).official and not args.allow_untrusted:
+            raise SystemExit(f"'{bot}' is community code; review it first, then pass --allow-untrusted")
     spec = TournamentSpec(
         name=f"benchmark {args.bot}", rules_id=args.rules, bots=bots, format="gauntlet",
         opening_count=args.openings, time_per_move_ms=args.time, seed=args.seed,
-        workers=args.workers, phase="benchmark",
+        workers=args.workers, phase="benchmark", allow_untrusted=args.allow_untrusted,
     )
     jobs = build_jobs(spec)
     print(f"benchmarking {args.bot} over {len(jobs)} games")
@@ -215,9 +222,8 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
         for s in reg:
             db.register_bot(s)
         summary = run_jobs(spec, jobs, db, resume=True)
+        games = [g for job in jobs if (g := db.game(job.game_id)) is not None]
     print(json.dumps(summary, indent=2))
-
-    games = db.games(rules_id=args.rules, phase="benchmark") if False else db.games(rules_id=args.rules)
     from .rating import aggregate
 
     st = aggregate(games)
@@ -228,7 +234,7 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
               f"score rate {s.score_rate:.3f}, avg discs {s.avg_discs:.1f}")
         for opp, (w, d, l) in sorted(s.opponents.items()):
             print(f"   vs {opp:24s} {w}W {d}D {l}L")
-    return 0
+    return int(len(games) != len(jobs) or any(g["violations"] for g in games))
 
 
 def cmd_replay(args: argparse.Namespace) -> int:
@@ -299,15 +305,15 @@ def cmd_validate(args: argparse.Namespace) -> int:
     for field_name in ("id", "name", "author", "version", "language", "entry"):
         if field_name not in meta:
             problems.append(f"bot.json missing '{field_name}'")
-    entry = path / meta.get("entry", "")
-    if not meta.get("entry") or not entry.exists():
-        problems.append(f"entry file '{meta.get('entry')}' not found")
-    if meta.get("language") == "python":
-        proc = subprocess.run([sys.executable, "-c",
-                               f"import ast,pathlib;ast.parse(pathlib.Path(r'{entry}').read_text(encoding='utf-8'))"],
-                              capture_output=True, text=True)
-        if proc.returncode != 0:
-            problems.append(f"python syntax error: {proc.stderr.strip().splitlines()[-1:]}")
+    entry_name = meta.get("entry")
+    entry = (path / entry_name).resolve() if isinstance(entry_name, str) else path
+    if not entry.is_relative_to(path) or not entry.is_file():
+        problems.append("entry must be a file within the bot directory")
+    elif meta.get("language") == "python":
+        try:
+            ast.parse(entry.read_text(encoding="utf-8"), filename=str(entry))
+        except (OSError, SyntaxError, UnicodeError) as err:
+            problems.append(f"cannot parse Python entry: {err}")
 
     if problems:
         print("FAILED metadata checks:")
@@ -315,8 +321,13 @@ def cmd_validate(args: argparse.Namespace) -> int:
             print("  -", p)
         return 1
 
-    # live handshake
-    run = meta.get("run") or (["python", meta["entry"]] if meta.get("language") == "python" else [meta["entry"]])
+    if not args.allow_untrusted:
+        print(f"metadata: ok ({meta['id']} v{meta['version']}, {meta['language']})")
+        print("protocol: skipped; review the bot before using --allow-untrusted")
+        return 0
+
+    # The opt-in applies only to reviewed code on the local backend.
+    run = meta.get("run") or ([sys.executable, str(entry)] if meta.get("language") == "python" else [str(entry)])
     workdir = make_workdir("arena-validate-")
     ok = False
     detail = ""
@@ -344,7 +355,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
                     proc.send(encode({
                         "type": "move", "game_id": "validate",
                         "rules": {"id": "anti-8", "mode": "anti", "size": 8},
-                        "board": {"size": 8, "rows": ["........"] * 8},
+                        "board": {"size": 8, "rows": ["".join(row) for row in pos.to_rows()]},
                         "you": 1, "to_move": 1, "move_no": 0,
                         "legal_moves": [[m // 8, m % 8] for m in legal],
                         "budget": {"move_ms": 500, "total_ms": 5000, "remaining_ms": 5000},
@@ -562,6 +573,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--time", type=int, default=150)
     s.add_argument("--seed", type=int, default=1)
     s.add_argument("--workers", type=int, default=1)
+    s.add_argument("--allow-untrusted", action="store_true")
     s.set_defaults(func=cmd_benchmark)
 
     s = sub.add_parser("replay", help="print a stored game")
@@ -580,6 +592,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("validate", help="validate a bot directory and protocol")
     s.add_argument("--bot", required=True)
+    s.add_argument("--allow-untrusted", action="store_true", help="run the live handshake on reviewed code")
     s.set_defaults(func=cmd_validate)
 
     s = sub.add_parser("register", help="copy a bot into bots/community")
