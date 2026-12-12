@@ -3,9 +3,10 @@
   "value_for_black": 1000003.0,
   "black_wins": true,
   "margin": 3.0,
-  "search_nodes": 7224,
-  "memo_states": 5939,
+  "search_nodes": 80345,
+  "memo_states": 53801,
   "reachable_positions": 57336,
+  "reachable_board_side_pairs": 53801,
   "positions_by_ply": {
     "0": 1,
     "1": 4,

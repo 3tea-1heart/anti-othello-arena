@@ -19,11 +19,15 @@ Evidence is labelled throughout:
 
 **On 4×4, black has a forced win. [exhaustive]**
 
-A full alpha-beta solve of the initial 4×4 position returns
-`value = +1000003` for black, i.e. black wins by 3 discs under optimal play.
-The solve visits 7,224 nodes over 5,939 distinct (position, side) states.
-The reachable state space from the 4×4 opening is **57,336 positions**, which
-makes exhaustive analysis of the whole game practical on a laptop.
+An exhaustive, memoized minimax search of the initial 4×4 position returns
+`value = +1000003` for Black: under optimal play, Black finishes with three
+fewer discs. One optimal line ends at Black 6, White 9 with an empty square.
+The search makes **80,345 calls** (including cache hits) and evaluates
+**53,801 distinct (board, side to move) pairs**. The **57,336 serialized
+positions** below also distinguish pass history.
+Unlike the previous verifier, the search does not store cutoff bounds as
+exact values. The opening result is unchanged; a regression test covers
+`a2 a3 d4 a1 b4`, where White can force a six-disc win with `c4`.
 
 ```
 python scripts/research_experiments.py --what 4x4
@@ -35,8 +39,8 @@ Reachable positions by ply:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | positions | 1 | 4 | 12 | 42 | 120 | 392 | 1,096 | 2,686 | 6,250 | 11,208 | 15,638 | 13,878 | 6,009 |
 
-The distribution peaks at ply 10 and collapses at 12: most 4×4 games end early,
-not with a full board.
+These are counts of distinct reachable serialized positions, not frequencies
+over played games. The distribution cannot tell us how often games end early.
 
 **On 8×8, black does *not* have the advantage. [measured, n = 440]**
 

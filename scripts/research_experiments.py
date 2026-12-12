@@ -15,6 +15,7 @@ import json
 import sys
 import time
 from collections import deque
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,48 +39,50 @@ WIN = 1_000_000.0
 # 1. Exhaustive 4x4 analysis
 # --------------------------------------------------------------------------
 
-def solve_4x4() -> dict:
-    """Exact game value of the 4x4 anti-Othello start, plus state counts."""
-    me = BLACK
-    memo: dict[tuple[bytes, int], float] = {}
+def _exact_4x4_value(start: Position) -> tuple[float, int, int]:
+    """Return the exact anti-Othello value from the side to move."""
+    if start.size != 4:
+        raise ValueError("expected a 4x4 position")
     nodes = 0
 
-    def solve(pos: Position, alpha: float, beta: float) -> float:
+    def solve(pos: Position) -> float:
         nonlocal nodes
         nodes += 1
-        key = (pos.cells, pos.to_move)
-        if key in memo:
-            return memo[key]
-        legal = pos.legal_moves()
-        if not legal:
-            b, w = pos.counts()
-            mine, theirs = (b, w) if pos.to_move == me else (w, b)
-            value = 0.0 if mine == theirs else (
-                WIN + (theirs - mine) if mine < theirs else -WIN - (mine - theirs)
-            )
-            memo[key] = value
-            return value
-        best = -WIN * 2
-        for mv in legal:
-            nxt, _ = pos.play(mv)
-            if nxt.to_move == pos.to_move:      # opponent passed
-                value = solve(nxt, alpha, beta)
-            else:
-                value = -solve(nxt, -beta, -alpha)
-            if value > best:
-                best = value
-            if best > alpha:
-                alpha = best
-            if alpha >= beta:
-                break
-        memo[key] = best
+        return cached(pos.cells, pos.to_move)
+
+    @lru_cache(maxsize=None)
+    def cached(cells: bytes, player: int) -> float:
+        pos = Position(size=4, cells=cells, to_move=player)
+        moves = pos.legal_moves()
+        if not moves:
+            other = WHITE if player == BLACK else BLACK
+            passed = Position(size=4, cells=cells, to_move=other)
+            if passed.legal_moves():
+                return -solve(passed)
+            margin = -pos.disc_difference(player)
+            return margin + (WIN if margin > 0 else -WIN if margin < 0 else 0)
+        best = -2 * WIN
+        for move in moves:
+            child, _ = pos.play(move)
+            value = solve(child)
+            # play() skips a forced pass; only negate when the mover changes.
+            best = max(best, value if child.to_move == player else -value)
         return best
 
+    score = solve(start)
+    states = cached.cache_info().currsize
+    cached.cache_clear()
+    return score, nodes, states
+
+
+def solve_4x4() -> dict:
+    """Exact game value of the 4x4 anti-Othello start, plus state counts."""
     start = Position.start(4)
-    value = solve(start, -WIN * 2, WIN * 2)
+    value, nodes, memo_states = _exact_4x4_value(start)
 
     # reachable state space
     seen = {start.to_key()}
+    boards_and_sides = {(start.cells, start.to_move)}
     queue = deque([start])
     by_ply: dict[int, int] = {}
     while queue:
@@ -90,6 +93,7 @@ def solve_4x4() -> dict:
             key = nxt.to_key()
             if key not in seen:
                 seen.add(key)
+                boards_and_sides.add((nxt.cells, nxt.to_move))
                 queue.append(nxt)
 
     return {
@@ -98,8 +102,9 @@ def solve_4x4() -> dict:
         "black_wins": value > WIN,
         "margin": abs(value) - WIN if abs(value) > WIN else 0,
         "search_nodes": nodes,
-        "memo_states": len(memo),
+        "memo_states": memo_states,
         "reachable_positions": len(seen),
+        "reachable_board_side_pairs": len(boards_and_sides),
         "positions_by_ply": {str(k): v for k, v in sorted(by_ply.items())},
     }
 
