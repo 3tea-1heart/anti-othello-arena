@@ -4,12 +4,16 @@ An open algorithmic arena for **anti-reversi** — Othello where the side with
 **fewer** discs at the end wins.
 
 - **Play in the browser** → <https://3tea-1heart.github.io/anti-othello-arena/>
+- **[Nine endgame puzzles](https://3tea-1heart.github.io/anti-othello-arena/#/studies/1)** · Choose a move in an archived game. Compare every legal alternative, step through optimal play and jump back to the source position.
+- **[九道实战残局](https://3tea-1heart.github.io/anti-othello-arena/#/studies/1)** · 点棋盘或坐标作答，换一条路线看最优应对。分差始终从出题一方计算。遇到对方无棋可走时，留意谁能连续落子。
 - **Source** → <https://github.com/3tea-1heart/anti-othello-arena>
 - **Research notes** → [`docs/RESEARCH.md`](docs/RESEARCH.md)
 
 [中文说明](#中文说明) · [Rules](docs/RULES.md) · [Bot protocol](docs/BOT_PROTOCOL.md) · [Tutorial](docs/BOT_TUTORIAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Training](docs/TRAINING.md) · [Deployment](docs/DEPLOYMENT.md) · [Security](docs/SECURITY.md)
 
 ---
+
+The puzzles come from completed 8×8 games with two to six empty squares. The browser explores every continuation using the existing automatic-pass referee and optimizes the final disc margin. The archive stores what the bots actually played. A puzzle may have a better move. Python verifies each position and margin independently in `tests/test_endgame_studies.py`. After building the frontend with `VITE_BASE=/anti-othello-arena/`, run `node --test scripts/studies-smoke.mjs` from `frontend` with Chrome installed.
 
 ## What this is
 

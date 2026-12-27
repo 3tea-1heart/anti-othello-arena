@@ -79,3 +79,7 @@ jobs:
         env:
           VITE_BASE: /anti-othello-arena/
         run: npm run build
+
+      - name: Check endgame studies in headless Chrome
+        working-directory: frontend
+        run: node --test scripts/studies-smoke.mjs

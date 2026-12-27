@@ -26,6 +26,7 @@ export default function Home() {
         <p className="lede" style={{ marginTop: 14 }}>{t('home.lede')}</p>
         <div className="row" style={{ marginTop: 20 }}>
           <Link className="btn primary" to="/play">{t('home.enter')}</Link>
+          <Link className="btn" to="/studies">{t('nav.studies')}</Link>
           <Link className="btn" to="/analytics">{t('home.research')}</Link>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Board from '../components/Board'
 import { LineChart, Legend } from '../components/Charts'
 import { Empty, ErrorBox, Loading, Note, Panel, Pill, SectionHead } from '../components/Widgets'
@@ -98,6 +98,8 @@ function ReplayIndex() {
 function ReplayPlayer({ id }: { id: string }) {
   const { t, lang } = useUi()
   const state = useAsync(() => api.replay(id), [id])
+  const [params] = useSearchParams()
+  const requested = Number(params.get('ply'))
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(320)
@@ -115,9 +117,9 @@ function ReplayPlayer({ id }: { id: string }) {
   }, [data])
 
   useEffect(() => {
-    setStep(0)
+    setStep(Number.isInteger(requested) && requested >= 0 && requested < states.length ? requested : 0)
     setPlaying(false)
-  }, [id])
+  }, [id, requested, states.length])
 
   useEffect(() => {
     if (!playing || !data) return

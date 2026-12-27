@@ -1,0 +1,139 @@
+[
+  {
+    "title": [
+      "天平",
+      "Counterweight"
+    ],
+    "id": "g65b5963ed1d181fc",
+    "ply": 58,
+    "played": 60,
+    "key": "8/1/0/58/ox.ooooxoooooooxooxxoooxoxooooxxooxoxoxxoooxoooxoxxooooxxxxx.xxx",
+    "scores": {
+      "2": -14,
+      "60": 6
+    }
+  },
+  {
+    "title": [
+      "悔棋",
+      "Takeback"
+    ],
+    "id": "g11b870f594b92dfb",
+    "ply": 58,
+    "played": 52,
+    "key": "8/2/0/58/xooooooxxoxxoooxxxxooooxxxoxoooxxxxxxooxxxxxxxooxxxx.xxoxx.xxxxo",
+    "scores": {
+      "52": -14,
+      "58": 2
+    }
+  },
+  {
+    "title": [
+      "错拍",
+      "Offbeat"
+    ],
+    "id": "g0fabc18e4b047b46",
+    "ply": 57,
+    "played": 63,
+    "key": "8/2/0/57/.oxxxxxxxoxxxooxoooooooxooooooooooooxxoxooooxoxxoooxooxx.ooooox.",
+    "scores": {
+      "0": -6,
+      "63": 4
+    }
+  },
+  {
+    "title": [
+      "岔路口",
+      "The Fork"
+    ],
+    "id": "gc03e696cac8d7a06",
+    "ply": 56,
+    "played": 31,
+    "key": "8/1/0/56/...ooooxxoooxooxxxoxoooxxxxoxxo.xxxxxxooxxooxoooxoooooooxooooooo",
+    "scores": {
+      "0": -6,
+      "1": 12,
+      "2": 0,
+      "31": -6
+    }
+  },
+  {
+    "title": [
+      "沿岸",
+      "Coastline"
+    ],
+    "id": "gc1e44dd4d0e67167",
+    "ply": 55,
+    "played": 2,
+    "key": "8/2/0/55/ox.x.oxxxxxxooxxxxxxooxxxxxoooxxxxooooxxxxxxxoxx..xooooooooooo.x",
+    "scores": {
+      "2": 2,
+      "48": -12,
+      "49": -4
+    }
+  },
+  {
+    "title": [
+      "腹地",
+      "Inland"
+    ],
+    "id": "g5224eb6939e0341e",
+    "ply": 55,
+    "played": 26,
+    "key": "8/2/0/55/ooox.xoooxxoxxxxoxxoooxxoo.ooxxxoooox.xxoooo.xxx.oxxxxxxoooxxooo",
+    "scores": {
+      "4": -12,
+      "26": 2,
+      "37": -6,
+      "44": -10
+    }
+  },
+  {
+    "title": [
+      "四角来风",
+      "Crosswinds"
+    ],
+    "id": "gbacc22427fbe0780",
+    "ply": 55,
+    "played": 24,
+    "key": "8/2/0/55/.xxxxxo.xxxxxoooxxxxoxoo.oxoxxooxxxxxxooxxoxxoooxxxxooox.oxxoox.",
+    "scores": {
+      "0": -4,
+      "24": 4,
+      "56": -4,
+      "63": -4
+    }
+  },
+  {
+    "title": [
+      "半子也不让",
+      "Hold the Draw"
+    ],
+    "id": "gb98f3cc8058d72ad",
+    "ply": 54,
+    "played": 16,
+    "key": "8/1/0/54/.ox.xxxxxoooxxoo.oooxxxoooxoxooooxoxxxoo.xoxxooooxxoooxo.xxooxx.",
+    "scores": {
+      "0": -2,
+      "3": 0,
+      "16": -8,
+      "63": -6
+    }
+  },
+  {
+    "title": [
+      "最后一盏灯",
+      "Last Light"
+    ],
+    "id": "gaffe5773376e6e91",
+    "ply": 54,
+    "played": 1,
+    "key": "8/1/0/54/..oxxxxx..xxxxxxo.xxoxxxxoxxxoooxxoxxxooxxxoxoooxxooooooxx.ooooo",
+    "scores": {
+      "1": -4,
+      "8": -7,
+      "17": 2,
+      "58": -2
+    }
+  }
+]
