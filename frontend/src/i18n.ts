@@ -10,6 +10,7 @@ const D: Record<string, Entry> = {
 
   'nav.home': ['首页', 'Home'],
   'nav.play': ['对战', 'Play'],
+  'nav.studies': ['残局', 'Puzzles'],
   'nav.watch': ['观战', 'Watch'],
   'nav.ladder': ['排行榜', 'Ladder'],
   'nav.bots': ['机器人', 'Bots'],

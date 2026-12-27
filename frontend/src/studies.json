@@ -1,0 +1,175 @@
+[
+  {
+    "title": [
+      "天平",
+      "Counterweight"
+    ],
+    "id": "g65b5963ed1d181fc",
+    "ply": 58,
+    "played": 60,
+    "key": "8/1/0/58/ox.ooooxoooooooxooxxoooxoxooooxxooxoxoxxoooxoooxoxxooooxxxxx.xxx",
+    "scores": {
+      "2": -14,
+      "60": 6
+    },
+    "tip": [
+      "黑走 C1 会让白无处落子。再看 E8，最后一手 C1 就留给了白。",
+      "After Black plays C1, White must pass. Play E8 instead and White has to take C1."
+    ]
+  },
+  {
+    "title": [
+      "悔棋",
+      "Takeback"
+    ],
+    "id": "g11b870f594b92dfb",
+    "ply": 58,
+    "played": 52,
+    "key": "8/2/0/58/xooooooxxoxxoooxxxxooooxxxoxoooxxxxxxooxxxxxxxooxxxx.xxoxx.xxxxo",
+    "scores": {
+      "52": -14,
+      "58": 2
+    },
+    "tip": [
+      "白走 E7 只翻 5 子，却要接着收下 C8。先翻 9 子的 C8，最后反而能少 2 子。",
+      "E7 flips just five, but White must then take C8 too. C8 flips nine up front and leaves White two discs lighter at the end."
+    ]
+  },
+  {
+    "title": [
+      "错拍",
+      "Offbeat"
+    ],
+    "id": "g0fabc18e4b047b46",
+    "ply": 57,
+    "played": 63,
+    "key": "8/2/0/57/.oxxxxxxxoxxxooxoooooooxooooooooooooxxoxooooxoxxoooxooxx.ooooox.",
+    "scores": {
+      "0": -6,
+      "63": 4
+    },
+    "tip": [
+      "白走 H8，黑走 A1，白停一手。最后的 A8 也得由黑来下。",
+      "White plays H8, Black takes A1, and White passes. Black must take A8 as well."
+    ]
+  },
+  {
+    "title": [
+      "岔路口",
+      "The Fork"
+    ],
+    "id": "gc03e696cac8d7a06",
+    "ply": 56,
+    "played": 31,
+    "key": "8/1/0/56/...ooooxxoooxooxxxoxoooxxxxoxxo.xxxxxxooxxooxoooxoooooooxooooooo",
+    "scores": {
+      "0": -6,
+      "1": 12,
+      "2": 0,
+      "31": -6
+    },
+    "tip": [
+      "实战的 H4 只翻 1 子，却让白停手。对照 B1 和 C1 两条线，白都能回 A1，一条黑胜 12 子，一条和棋。",
+      "The game’s H4 flips just one and forces White to pass. White can answer both B1 and C1 with A1, yet one line wins by 12 and the other draws."
+    ]
+  },
+  {
+    "title": [
+      "沿岸",
+      "Coastline"
+    ],
+    "id": "gc1e44dd4d0e67167",
+    "ply": 55,
+    "played": 2,
+    "key": "8/2/0/55/ox.x.oxxxxxxooxxxxxxooxxxxxoooxxxxooooxxxxxxxoxx..xooooooooooo.x",
+    "scores": {
+      "2": 2,
+      "48": -12,
+      "49": -4
+    },
+    "tip": [
+      "试着对照 C1 和 B7。黑都可以回 E1，白最后一手却在 B7 和 A7 间换了位置。",
+      "Compare C1 with B7. Black can answer either with E1, but White’s last move in these lines switches between B7 and A7."
+    ]
+  },
+  {
+    "title": [
+      "腹地",
+      "Inland"
+    ],
+    "id": "g5224eb6939e0341e",
+    "ply": 55,
+    "played": 26,
+    "key": "8/2/0/55/ooox.xoooxxoxxxxoxxoooxxoo.ooxxxoooox.xxoooo.xxx.oxxxxxxoooxxooo",
+    "scores": {
+      "4": -12,
+      "26": 2,
+      "37": -6,
+      "44": -10
+    },
+    "tip": [
+      "C4、E6、E1 都翻 3 子，结局能差 14 子。看看黑方各自怎么回应。",
+      "C4, E6 and E1 each flip three discs. Their final margins span 14 discs. Compare Black’s replies."
+    ]
+  },
+  {
+    "title": [
+      "四角来风",
+      "Crosswinds"
+    ],
+    "id": "gbacc22427fbe0780",
+    "ply": 55,
+    "played": 24,
+    "key": "8/2/0/55/.xxxxxo.xxxxxoooxxxxoxoo.oxoxxooxxxxxxooxxoxxoooxxxxooox.oxxoox.",
+    "scores": {
+      "0": -4,
+      "24": 4,
+      "56": -4,
+      "63": -4
+    },
+    "tip": [
+      "三个角都能走，结果恰好都是负 4 子。唯一能赢的位置在左边线中间。",
+      "All three available corners lose by exactly four. The only win is midway down the left edge."
+    ]
+  },
+  {
+    "title": [
+      "半子也不让",
+      "Hold the Draw"
+    ],
+    "id": "gb98f3cc8058d72ad",
+    "ply": 54,
+    "played": 16,
+    "key": "8/1/0/54/.ox.xxxxxoooxxoo.oooxxxoooxoxooooxoxxxoo.xoxxooooxxoooxo.xxooxx.",
+    "scores": {
+      "0": -2,
+      "3": 0,
+      "16": -8,
+      "63": -6
+    },
+    "tip": [
+      "黑没有必胜手。D1 能守住 32 比 32，实战的 A3 则让白有机会少 8 子。",
+      "Black cannot force a win. D1 holds 32–32. After the recorded A3, White can finish with eight fewer discs."
+    ]
+  },
+  {
+    "title": [
+      "最后一盏灯",
+      "Last Light"
+    ],
+    "id": "gaffe5773376e6e91",
+    "ply": 54,
+    "played": 1,
+    "key": "8/1/0/54/..oxxxxx..xxxxxxo.xxoxxxxoxxxoooxxoxxxooxxxoxoooxxooooooxx.ooooo",
+    "scores": {
+      "1": -4,
+      "8": -7,
+      "17": 2,
+      "58": -2
+    },
+    "tip": [
+      "看 A2 这条线。走完 C8，A1 还空着，双方却都不能下了。数一数最后那 63 枚棋子。",
+      "Follow A2 through C8. A1 stays empty, yet neither side can move. Count the 63 discs left on the board."
+    ]
+  }
+]

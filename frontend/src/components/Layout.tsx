@@ -3,6 +3,7 @@ import { useUi } from '../state'
 
 const NAV = [
   ['/play', 'nav.play'],
+  ['/studies', 'nav.studies'],
   ['/watch', 'nav.watch'],
   ['/ladder', 'nav.ladder'],
   ['/bots', 'nav.bots'],

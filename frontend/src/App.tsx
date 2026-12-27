@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import { UiProvider } from './state'
 import Home from './pages/Home'
 import Play from './pages/Play'
+import Studies from './pages/Studies'
 import Watch from './pages/Watch'
 import Ladder from './pages/Ladder'
 import Bots from './pages/Bots'
@@ -21,6 +22,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="play" element={<Play />} />
+            <Route path="studies/:number?" element={<Studies />} />
             <Route path="watch" element={<Watch />} />
             <Route path="ladder" element={<Ladder />} />
             <Route path="bots" element={<Bots />} />
