@@ -11,7 +11,11 @@
     "scores": {
       "2": -14,
       "60": 6
-    }
+    },
+    "tip": [
+      "黑走 C1 会让白无处落子。再看 E8，最后一手 C1 就留给了白。",
+      "After Black plays C1, White must pass. Play E8 instead and White has to take C1."
+    ]
   },
   {
     "title": [
@@ -25,7 +29,11 @@
     "scores": {
       "52": -14,
       "58": 2
-    }
+    },
+    "tip": [
+      "白走 E7 只翻 5 子，却要接着收下 C8。先翻 9 子的 C8，最后反而能少 2 子。",
+      "E7 flips just five, but White must then take C8 too. C8 flips nine up front and leaves White two discs lighter at the end."
+    ]
   },
   {
     "title": [
@@ -39,7 +47,11 @@
     "scores": {
       "0": -6,
       "63": 4
-    }
+    },
+    "tip": [
+      "白走 H8，黑走 A1，白停一手。最后的 A8 也得由黑来下。",
+      "White plays H8, Black takes A1, and White passes. Black must take A8 as well."
+    ]
   },
   {
     "title": [
@@ -55,7 +67,11 @@
       "1": 12,
       "2": 0,
       "31": -6
-    }
+    },
+    "tip": [
+      "实战的 H4 只翻 1 子，却让白停手。对照 B1 和 C1 两条线，白都能回 A1，一条黑胜 12 子，一条和棋。",
+      "The game’s H4 flips just one and forces White to pass. White can answer both B1 and C1 with A1, yet one line wins by 12 and the other draws."
+    ]
   },
   {
     "title": [
@@ -70,7 +86,11 @@
       "2": 2,
       "48": -12,
       "49": -4
-    }
+    },
+    "tip": [
+      "试着对照 C1 和 B7。黑都可以回 E1，白最后一手却在 B7 和 A7 间换了位置。",
+      "Compare C1 with B7. Black can answer either with E1, but White’s last move in these lines switches between B7 and A7."
+    ]
   },
   {
     "title": [
@@ -86,7 +106,11 @@
       "26": 2,
       "37": -6,
       "44": -10
-    }
+    },
+    "tip": [
+      "C4、E6、E1 都翻 3 子，结局能差 14 子。看看黑方各自怎么回应。",
+      "C4, E6 and E1 each flip three discs. Their final margins span 14 discs. Compare Black’s replies."
+    ]
   },
   {
     "title": [
@@ -102,7 +126,11 @@
       "24": 4,
       "56": -4,
       "63": -4
-    }
+    },
+    "tip": [
+      "三个角都能走，结果恰好都是负 4 子。唯一能赢的位置在左边线中间。",
+      "All three available corners lose by exactly four. The only win is midway down the left edge."
+    ]
   },
   {
     "title": [
@@ -118,7 +146,11 @@
       "3": 0,
       "16": -8,
       "63": -6
-    }
+    },
+    "tip": [
+      "黑没有必胜手。D1 能守住 32 比 32，实战的 A3 则让白有机会少 8 子。",
+      "Black cannot force a win. D1 holds 32–32. After the recorded A3, White can finish with eight fewer discs."
+    ]
   },
   {
     "title": [
@@ -134,6 +166,10 @@
       "8": -7,
       "17": 2,
       "58": -2
-    }
+    },
+    "tip": [
+      "看 A2 这条线。走完 C8，A1 还空着，双方却都不能下了。数一数最后那 63 枚棋子。",
+      "Follow A2 through C8. A1 stays empty, yet neither side can move. Count the 63 discs left on the board."
+    ]
   }
 ]

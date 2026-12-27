@@ -33,6 +33,7 @@
 }
 .study-lines button[aria-pressed=true] { color: var(--accent-ink); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
 .study-lines button:hover { text-decoration: underline; }
+.study-notes .study-tip { border-left: 2px solid var(--accent); padding: 4px 0 4px 12px; color: var(--accent-ink); }
 .study-source { display: block; margin-top: 20px; color: var(--accent-ink); font-size: .86rem; }
 @media (max-width: 780px) {
   .study-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }

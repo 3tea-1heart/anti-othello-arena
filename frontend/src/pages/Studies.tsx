@@ -115,6 +115,7 @@ function Study({ index }: { index: number }) {
                   </button>
                 ))}
               </div>
+              <p className="study-tip">{study.tip[zh ? 0 : 1]}</p>
               <div className="row">
                 <button className="btn" onClick={() => { setChoice(null); setStep(0); setBranch(0) }}>{zh ? '再试' : 'Retry'}</button>
                 <Link className="btn primary" to={'/studies/' + ((index + 1) % studies.length + 1)}>

@@ -23,9 +23,10 @@ async function exercise() {
   const fits = () => doc.documentElement.scrollWidth <= frame.clientWidth + 1
   await until(() => one('.study-notes'), 'load study')
   check(fits(), '320px overflow')
-  check(!one('.study-lines'), 'no answer before playing')
+  check(!one('.study-lines') && !one('.study-tip'), 'no answer before playing')
   one('.study-board [aria-label="e7"]').click()
   await until(() => one('.study-lines'), 'play archived move')
+  check(one('.study-tip').textContent.includes('C8'), 'reply explanation')
   check(one('.study-lines [aria-pressed=true]').textContent.includes('14'), 'loss by 14')
   one('.study-lines button').click()
   await until(() => one('.study-lines button').getAttribute('aria-pressed') === 'true', 'compare')
@@ -42,7 +43,7 @@ async function exercise() {
   await until(() => /passes|停一手/.test(one('.study-step').textContent), 'forced pass')
   one('.topbar-actions button').click()
   await until(() => doc.documentElement.lang === 'zh-CN', 'language')
-  check(one('.study-step').textContent.includes('停一手'), 'pass translated')
+  check(one('.study-step').textContent.includes('停一手'), 'pass translated: '+one('.study-step').textContent)
   frame.width = '1024'
   await until(() => frame.clientWidth === 1024 && fits(), 'desktop layout')
   one('.study-source').click()
@@ -63,7 +64,7 @@ test('endgame study on narrow screen and desktop', {timeout: 60000}, async () =>
       return
     }
     if (url.pathname === '/') {
-      res.setHeader('Content-Type', 'text/html')
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.end('<!doctype html><script>localStorage.setItem("aoa.lang","en")</script>' +
         '<iframe width="320" height="800" src="/anti-othello-arena/index.html#/studies/2"></iframe>' +
         '<script>const report=x=>fetch("/done?value="+encodeURIComponent(x));window.onload=()=>(' +
